@@ -1,0 +1,110 @@
+<div class="sidebar-wrapper" data-simplebar="true">
+    <div class="sidebar-header">
+        <div>
+            <img src="assets/images/logo3.png" alt="logo icon" width="200">
+        </div>
+        <div class="toggle-icon ms-auto">
+            <i class='bx bx-arrow-back'></i>
+        </div>
+    </div>
+
+    <ul class="metismenu" id="menu">
+
+        <!-- Dashboard -->
+        <li>
+            <a href="/home">
+                <div class="parent-icon"><i class='bx bx-category-alt'></i></div>
+                <div class="menu-title">Dashboard</div>
+            </a>
+        </li>
+
+        <!-- Administrateur -->
+        <li>
+            <a href="javascript:;" class="has-arrow">
+                <div class="parent-icon"><i class='bx bx-crown'></i></div>
+                <div class="menu-title">Administrateur</div>
+            </a>
+            <ul>
+                <li>
+                    <a href="/ajouteradmin"><i class='bx bx-user-plus'></i> Ajouter Admin</a>
+                </li>
+                <li>
+                    <a href="/listadmin"><i class='bx bx-list-ul'></i> Liste Admin</a>
+                </li>
+            </ul>
+        </li>
+
+        <!-- Patients -->
+        <li>
+            <a href="javascript:;" class="has-arrow">
+                <div class="parent-icon"><i class='bx bx-heart'></i></div>
+                <div class="menu-title">Patients</div>
+            </a>
+            <ul>
+                <li><a href="/ajouterpatient"><i class='bx bx-user-plus'></i> Ajouter Patient</a></li>
+                <li><a href="/listpatient"><i class='bx bx-list-ul'></i> Liste Patient</a></li>
+            </ul>
+        </li>
+
+        <!-- Médecins -->
+        <li>
+            <a href="javascript:;" class="has-arrow">
+                <div class="parent-icon"><i class='bx bx-user-pin'></i></div>
+                <div class="menu-title">Médecins</div>
+            </a>
+            <ul>
+                <li><a href="/ajoutermedecin"><i class='bx bx-plus-medical'></i> Ajouter Médecin</a></li>
+                <li>
+                    <a routerLink="/list-medecin">
+                        <i class='bx bx-list-ul'></i> Liste Médecins
+                    </a>
+                </li>
+            </ul>
+        </li>
+
+        <!-- Pharmacies -->
+        <li>
+            <a href="javascript:;" class="has-arrow">
+                <div class="parent-icon"><i class='bx bx-store-alt'></i></div>
+                <div class="menu-title">Pharmacies</div>
+            </a>
+            <ul>
+                <li><a href="/ajouterresponsablepharmacie"><i class='bx bx-capsule'></i> Ajouter Pharmacie</a></li>
+                <li><a href="/listresponsablepharmacie"><i class='bx bx-list-ul'></i> Liste Pharmacies</a></li>
+            </ul>
+        </li>
+
+        <!-- Laboratoires -->
+        <li>
+            <a href="javascript:;" class="has-arrow">
+                <div class="parent-icon"><i class='bx bx-test-tube'></i></div>
+                <div class="menu-title">Laboratoires</div>
+            </a>
+            <ul>
+                <li><a href="/ajouterresponsablelaboratoire"><i class='bx bx-flask'></i> Ajouter Laboratoire</a></li>
+                <li><a href="/listresponsablelaboratoire"><i class='bx bx-list-ul'></i> Liste Laboratoires</a></li>
+            </ul>
+        </li>
+
+        <!-- Assurances -->
+        <li>
+            <a href="javascript:;" class="has-arrow">
+                <div class="parent-icon"><i class='bx bx-shield-quarter'></i></div>
+                <div class="menu-title">Livreur</div>
+            </a>
+            <ul>
+                <li><a href="/ajouterlivreur"><i class='bx bx-shield'></i> Ajouter Livreur</a></li>
+                <li><a href="/listlivreurs"><i class='bx bx-list-ul'></i> Liste Livreurs    </a></li>
+            </ul>
+        </li>
+
+        <!-- Contacts -->
+        <li>
+            <a routerLink="/listcontact">
+                <div class="parent-icon"><i class='bx bx-envelope'></i></div>
+                <div class="menu-title">Liste Contacts</div>
+            </a>
+        </li>
+
+    </ul>
+</div>

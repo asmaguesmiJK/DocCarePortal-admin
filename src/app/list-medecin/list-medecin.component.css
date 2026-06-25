@@ -1,0 +1,27 @@
+/* Remplacer dans votre CSS */
+.table tbody td:last-child {
+  overflow: visible !important;
+  white-space: nowrap !important;
+  width: 280px !important;  /* Augmenté de 180px à 280px */
+  min-width: 280px !important;
+}
+/* Bouton Activer (bleu info) */
+.table .btn-info {
+  background: linear-gradient(135deg, #0288d1 0%, #29b6f6 100%) !important;
+  border: none !important;
+  color: #fff !important;
+}
+
+/* Bouton Désactiver (orange warning) */
+.table .btn-warning {
+  background: linear-gradient(135deg, #f57c00 0%, #ffb74d 100%) !important;
+  border: none !important;
+  color: #fff !important;
+}
+
+/* Espacement entre les boutons */
+.table td .btn {
+  margin: 2px !important;
+  padding: 8px 12px !important;
+  font-size: 12px !important;
+}

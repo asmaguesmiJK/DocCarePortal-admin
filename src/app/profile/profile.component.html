@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashtreme - Multipurpose Bootstrap5 Admin Template</title>
+</head>
+
+<body class="bg-theme bg-theme1">
+  <!--wrapper-->
+  <div class="wrapper">
+
+    <!--sidebar wrapper -->
+    <app-menu></app-menu>
+    <!--end sidebar wrapper -->
+
+    <!--start header -->
+    <app-header></app-header>
+    <!--end header -->
+
+    <!--start page wrapper -->
+    <div class="page-wrapper">
+      <div class="page-content">
+
+        <!-- ═══════════════════════════════════════════
+             ZONE PROFIL CENTRÉE
+             (menu / header / footer ne sont pas touchés)
+        ════════════════════════════════════════════ -->
+        <div class="profile-wrapper">
+
+          <!-- Titre -->
+          <h6 class="page-title">Liste des Administrateurs</h6>
+          <hr class="title-hr"/>
+
+          <!-- ── Carte Profil ── -->
+          <div class="profile-card">
+
+            <!-- En-tête : "Profile" + bouton crayon -->
+            <div class="card-header">
+              <h3 class="a">Profile</h3>
+             
+            </div>
+
+            <!-- Photo + nom -->
+            <div class="user-info">
+              <img src="https://bootdey.com/img/Content/avatar/avatar1.png" alt="avatar">
+              <p class="user-name">{{userDetails.nom}} {{userDetails.prenom}}</p>
+            </div>
+
+            <!-- Informations (rôle + email uniquement) -->
+            <ul class="contacts-block">
+
+              <!-- Rôle -->
+              <li>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+                  <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+                  <line x1="6" y1="1" x2="6" y2="4"/>
+                  <line x1="10" y1="1" x2="10" y2="4"/>
+                  <line x1="14" y1="1" x2="14" y2="4"/>
+                </svg>
+                {{userDetails.role}}
+              </li>
+
+              <!-- Email -->
+              <li>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+                <a href="mailto:{{userDetails.email}}">{{userDetails.email}}</a>
+              </li>
+
+            </ul>
+
+            <!-- Bouton Modifier -->
+            <div class="text-center">
+              <a href="/updateprofile/{{userDetails.id}}" class="btn-modifier">
+                Modifier
+              </a>
+            </div>
+
+          </div>
+          <!-- ── fin carte ── -->
+
+        </div>
+        <!-- ── fin profile-wrapper ── -->
+
+      </div>
+    </div>
+    <!--end page wrapper -->
+
+    <!--start overlay-->
+    <div class="overlay toggle-icon"></div>
+    <!--end overlay-->
+
+    <!--Start Back To Top Button-->
+    <a href="javascript:;" class="back-to-top"><i class='bx bxs-up-arrow-alt'></i></a>
+    <!--End Back To Top Button-->
+
+  </div>
+  <!--end wrapper-->
+
+  <!--app JS-->
+  <app-footer></app-footer>
+</body>
+</html>

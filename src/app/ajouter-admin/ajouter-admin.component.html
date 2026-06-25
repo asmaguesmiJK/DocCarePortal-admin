@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ajouter un Administrateur</title>
+</head>
+
+<body class="bg-theme bg-theme1">
+  <!--wrapper-->
+  <div class="wrapper">
+
+    <!--sidebar-->
+    <app-menu></app-menu>
+
+    <!--header-->
+    <app-header></app-header>
+
+    <!--page wrapper-->
+    <div class="page-wrapper">
+      <div class="page-content">
+
+        <!-- CONTENEUR CENTRÉ -->
+        <div class="form-center-container">
+
+          <h6 class="mb-0 text-uppercase">Ajouter un Administrateur</h6>
+          <hr/>
+
+          <div class="card">
+            <div class="card-header">
+              <i class='bx bx-crown'></i> Nouvel Administrateur
+            </div>
+            <div class="card-body">
+
+              <form (ngSubmit)="addNewAdmin()" [formGroup]="adminForm">
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Nom</label>
+                    <input formControlName="nom" type="text" class="form-control" placeholder="Entrez le nom">
+                  </div>
+                  <div class="form-group">
+                    <label>Prénom</label>
+                    <input formControlName="prenom" type="text" class="form-control" placeholder="Entrez le prénom">
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>E-Mail</label>
+                    <input formControlName="email" type="email" class="form-control" placeholder="Entrez l'email">
+                  </div>
+                  <div class="form-group">
+                    <label>Mot de passe</label>
+                    <input formControlName="mdp" type="password" class="form-control" placeholder="Mot de passe">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Role</label>
+                  <select formControlName="role" class="form-control">
+                     <option *ngIf="currentRole === 'superadmin'"
+          value="superadmin">
+    Super Admin
+  </option>
+                    <option value="sousadmin">Sous Admin</option>
+                  </select>
+                </div>
+
+                <div class="form-group" style="margin-top: 10px;">
+                  <button type="submit" class="btn btn-primary">Ajouter</button>
+                  <button type="reset" class="btn btn-secondary">Cancel</button>
+                </div>
+
+              </form>
+
+            </div>
+          </div>
+
+        </div>
+        <!-- end form-center-container -->
+
+      </div>
+    </div>
+    <!--end page wrapper-->
+
+    <div class="overlay toggle-icon"></div>
+    <a href="javaScript:;" class="back-to-top"><i class='bx bxs-up-arrow-alt'></i></a>
+
+  </div>
+  <!--end wrapper-->
+
+  <!-- FOOTER EN DEHORS DU WRAPPER -->
+  <app-footer></app-footer>
+
+  <!--switcher-->
+  <div class="switcher-wrapper">
+    <div class="switcher-btn"><i class='bx bx-cog bx-spin'></i></div>
+    <div class="switcher-body">
+      <div class="d-flex align-items-center">
+        <h5 class="mb-0 text-uppercase">Theme Customizer</h5>
+        <button type="button" class="btn-close ms-auto close-switcher" aria-label="Close"></button>
+      </div>
+      <hr/>
+    </div>
+  </div>
+  <!--end switcher-->
+
+</body>
+</html>

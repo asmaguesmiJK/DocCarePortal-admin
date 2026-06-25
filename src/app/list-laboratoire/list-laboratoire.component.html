@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liste des Laboratoires</title>
+</head>
+
+<body class="bg-theme bg-theme1">
+  <div class="wrapper">
+
+    <app-menu></app-menu>
+    <app-header></app-header>
+
+    <div class="page-wrapper">
+      <div class="page-content">
+
+        <h6 class="mb-0 text-uppercase">Liste des Laboratoires</h6>
+        <hr/>
+
+        <div class="card">
+          <div class="card-header">
+            <i class='bx bx-test-tube'></i> Laboratoires
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-striped table-bordered" style="width:100%">
+                <thead>
+                  <tr>
+                    <th>Id</th>
+                    <th>Nom</th>
+                    <th>Adresse</th>
+                    <th>Téléphone</th>
+                    <th>Email</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let laboratoire of listeLaboratoire">
+                    <td>{{laboratoire.id}}</td>
+                    <td>{{laboratoire.nom}}</td>
+                    <td>{{laboratoire.adresse}}</td>
+                    <td>{{laboratoire.telephone}}</td>
+                    <td>{{laboratoire.email}}</td>
+                    <td>
+  <!-- ✅ FIXED: chemin correct selon app-routing.module.ts -->
+  <a [routerLink]="['/modifierresponsablelaboratoire', laboratoire.id]" class="btn btn-success">Modifier</a>
+  <button type="button" class="btn btn-danger" (click)="DeleteLaboratoire(laboratoire)">Supprimer</button>
+    <button *ngIf="!laboratoire.etat"
+          class="btn btn-info"
+          (click)="updateEtatLaboratoire(laboratoire)">
+    <i class="fas fa-lock"></i> Activer
+  </button>
+
+  <!-- DESACTIVER -->
+  <button *ngIf="laboratoire.etat"
+          class="btn btn-warning"
+          (click)="updateEtatLaboratoire(laboratoire)">
+    <i class="fas fa-lock-open"></i> Désactiver
+  </button>
+
+</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="overlay toggle-icon"></div>
+    <a href="javaScript:;" class="back-to-top"><i class='bx bxs-up-arrow-alt'></i></a>
+
+  </div>
+
+  <app-footer></app-footer>
+
+  <div class="switcher-wrapper">
+    <div class="switcher-btn"><i class='bx bx-cog bx-spin'></i></div>
+    <div class="switcher-body">
+      <div class="d-flex align-items-center">
+        <h5 class="mb-0 text-uppercase">Theme Customizer</h5>
+        <button type="button" class="btn-close ms-auto close-switcher" aria-label="Close"></button>
+      </div>
+      <hr/>
+      <p class="mb-0">Gaussian Texture</p>
+      <hr>
+      <ul class="switcher">
+        <li id="theme1"></li><li id="theme2"></li><li id="theme3"></li>
+        <li id="theme4"></li><li id="theme5"></li><li id="theme6"></li>
+      </ul>
+      <hr>
+      <p class="mb-0">Gradient Background</p>
+      <hr>
+      <ul class="switcher">
+        <li id="theme7"></li><li id="theme8"></li><li id="theme9"></li>
+        <li id="theme10"></li><li id="theme11"></li><li id="theme12"></li>
+        <li id="theme13"></li><li id="theme14"></li><li id="theme15"></li>
+      </ul>
+    </div>
+  </div>
+
+</body>
+</html>

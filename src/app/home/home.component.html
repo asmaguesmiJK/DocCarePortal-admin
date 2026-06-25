@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Dashtreme - Multipurpose Bootstrap5 Admin Template</title>
+	<!-- AJOUTER Chart.js -->
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body div class="home-page">
+	<!--wrapper-->
+	<div class="dsh-wrapper">
+		<!--sidebar wrapper -->
+		<app-menu></app-menu>
+		<!--end sidebar wrapper -->
+		
+		<!--start header -->
+		<app-header></app-header>
+		<!--end header -->
+		
+		<!--start page wrapper -->
+		<div class="dsh-page-wrapper">
+			<div class="dsh-page-content">
+				
+				
+				<!-- METRICS CONTAINER -->
+				<!-- METRICS CONTAINER — HTML CORRIGÉ -->
+<!-- METRICS CONTAINER -->
+<div class="dsh-metrics-container">
+
+  <!-- Card 1 : Administrateurs -->
+  <div class="dsh-metric-box">
+    <div class="dsh-metric-symbol">👥</div>
+    <div class="dsh-metric-info">
+      <h5 class="dsh-metric-number">{{ totalAdmin }}</h5>
+      <p class="dsh-metric-title">Administrateurs</p>
+    </div>
+  </div>
+
+  <!-- Card 2 : Patients -->
+  <div class="dsh-metric-box">
+    <div class="dsh-metric-symbol">👥</div>
+    <div class="dsh-metric-info">
+      <h5 class="dsh-metric-number">{{ totalPatien }}</h5>
+      <p class="dsh-metric-title">Patients</p>
+    </div>
+  </div>
+
+  <!-- Card 3 : Laboratoires -->
+  <div class="dsh-metric-box">
+    <div class="dsh-metric-symbol">🔬</div>
+    <div class="dsh-metric-info">
+      <h5 class="dsh-metric-number">{{ totalLaboratoire }}</h5>
+      <p class="dsh-metric-title">Laboratoires</p>
+    </div>
+  </div>
+
+  <!-- Card 4 : Pharmacies -->
+  <div class="dsh-metric-box">
+    <div class="dsh-metric-symbol">💊</div>
+    <div class="dsh-metric-info">
+      <h5 class="dsh-metric-number">{{ totalPharmacie }}</h5>
+      <p class="dsh-metric-title">Pharmacies</p>
+    </div>
+  </div>
+
+  <!-- Card 5 : Médecins -->
+  <div class="dsh-metric-box">
+    <div class="dsh-metric-symbol">🩺</div>
+    <div class="dsh-metric-info">
+      <h5 class="dsh-metric-number">{{ totalMedecin }}</h5>
+      <p class="dsh-metric-title">Médecins</p>
+    </div>
+  </div>  <!-- ← fermé ici, manquait dans ton code original -->
+
+  <!-- Card 6 : Assurance -->
+  <div class="dsh-metric-box">
+    <div class="dsh-metric-symbol">🛡️</div>
+    <div class="dsh-metric-info">
+      <h5 class="dsh-metric-number">{{ totalLivreur }}</h5>
+      <p class="dsh-metric-title">Livreur</p>
+    </div>
+  </div>
+
+</div>
+
+				<!-- GRAPHIQUE CIRCULAIRE - DÉPLACÉ À L'INTÉRIEUR DE dsh-page-content -->
+				<div class="dsh-chart-section">
+					<div class="dsh-chart-card">
+						
+						<div class="dsh-chart-body">
+							<div class="dsh-chart-container">
+								<canvas id="percentageCanvas"></canvas>
+							</div>
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</div>
+		<!--end page wrapper -->
+		
+	</div>
+	<!--end wrapper-->
+	
+	<app-footer></app-footer>

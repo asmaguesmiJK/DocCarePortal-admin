@@ -1,0 +1,240 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ══════════════════════════════════════════════
+   VARIABLES
+══════════════════════════════════════════════ */
+:root {
+  --accent:      #1565c0;
+  --accent-2:    #1565c0;
+  --accent-grad: linear-gradient(135deg, #0d47a1 0%, #1976d2 100%);
+  --teal:        #1565c0;
+  --surface:     #ffffff;
+  --border:      #1565c0;
+  --text-main:   #1e2a3a;
+  --radius:      16px;
+  --shadow-md:   0 8px 32px rgba(0,0,0,.10);
+  --shadow-lg:   0 16px 48px rgba(0,0,0,.14);
+}
+
+/* ══════════════════════════════════════════════
+   CENTRAGE DE LA ZONE PROFIL
+══════════════════════════════════════════════ */
+.page-content .profile-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  min-height: calc(100vh - 120px);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.page-content .profile-wrapper h6.page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: #0d0d0d;
+  margin: 0 0 4px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.page-content .profile-wrapper hr.title-hr {
+  border: none;
+  border-top: 2px solid #0d0d0d;
+  width: 100%;
+  max-width: 420px;
+  margin: 8px 0 28px;
+}
+
+/* ══════════════════════════════════════════════
+   CARTE PROFIL
+══════════════════════════════════════════════ */
+.profile-card {
+  background: var(--surface);
+  border-radius: 20px;
+  border: 2px solid #0d0d0d;
+  padding: 50px 80px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  transition: box-shadow .3s, transform .3s;
+}
+
+/* Barre bleue en haut */
+.profile-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+ 
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.profile-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-3px);
+}
+
+/* ── En-tête de la carte ─────────────────────── */
+.profile-card .card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.profile-card .card-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  
+  margin: 0;
+}
+
+/* ── Bouton crayon ───────────────────────────── */
+.edit-profile {
+  height: 42px;
+  width: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-grad);
+  border-radius: 50%;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(21,101,192,0.4);
+  transition: box-shadow .25s, transform .25s;
+  flex-shrink: 0;
+}
+
+.edit-profile:hover {
+  transform: rotate(15deg) scale(1.1);
+  box-shadow: 0 6px 20px rgba(21,101,192,.6);
+}
+
+.edit-profile svg {
+  width: 18px;
+  height: 18px;
+  stroke: #ffffff;
+  fill: none;
+}
+
+/* ── Photo + nom ─────────────────────────────── */
+.user-info {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.user-info img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 0 0 4px #1565c0, var(--shadow-md);
+  transition: transform .3s;
+}
+
+.user-info img:hover {
+  transform: scale(1.04);
+}
+
+.user-info .user-name {
+  display: inline-block;
+  background: #1565c0;
+  color: #ffffff !important;
+  padding: 6px 18px;
+  border-radius: 8px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 15px !important;
+  margin-bottom: 0;
+}
+
+/* ── Liste contacts ──────────────────────────── */
+.contacts-block {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contacts-block li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #ffffff;
+  background: #1565c0;
+  transition: background .2s, transform .2s;
+}
+
+.contacts-block li:hover {
+  background: #1976d2;
+  transform: translateX(4px);
+}
+
+.contacts-block li svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  stroke: #ffffff;
+  fill: none;
+}
+
+.contacts-block li a {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contacts-block li a:hover {
+  color: #bbdefb;
+}
+
+/* ── Bouton Modifier ─────────────────────────── */
+.btn-modifier {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 12px 40px;
+  background: #ffffff;
+  color: #1565c0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  border: 2px solid #1565c0;
+  border-radius: 12px;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(21,101,192,0.3);
+  transition: transform .2s, box-shadow .2s, background .2s;
+  cursor: pointer;
+}
+
+.btn-modifier:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(21,101,192,0.4);
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+/* ── Utilitaires ─────────────────────────────── */
+.text-center {
+  text-align: center;
+}

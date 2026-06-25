@@ -1,0 +1,60 @@
+<div class="wrapper">
+
+  <app-menu></app-menu>
+  <app-header></app-header>
+
+  <div class="page-wrapper">
+    <div class="page-content">
+
+      <h6 class="mb-0 text-uppercase">Liste des Analyses</h6>
+      <hr/>
+
+      <div class="card">
+        <div class="card-header">
+          <i class='bx bx-test-tube'></i> Analyses
+        </div>
+
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-striped table-bordered" style="width:100%">
+              
+              <thead>
+                <tr>
+                  <th>Id</th>
+                  <th>Test Médecin</th>
+                  <th>Test Labo</th>
+                  <th>Médecin</th>
+                  <th>Patient</th>
+                  <th>Laboratoire</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr *ngFor="let analyse of listeAnalyse">
+                  <td>{{analyse.id}}</td>
+                  <td>{{analyse.testMedecin}}</td>
+                  <td>{{analyse.testLabo}}</td>
+
+                  <td>{{analyse.medecin?.nom}} {{analyse.medecin?.prenom}}</td>
+                  <td>{{analyse.patient?.nom}} {{analyse.patient?.prenom}}</td>
+                  <td>{{analyse.laboratoire?.nom}}</td>
+
+                  <td>
+                    <a [routerLink]="['/modifier-analyse', analyse.id]" class="btn btn-success">Modifier</a>
+                    <button type="button" class="btn btn-danger" (click)="deleteAnalyse(analyse)">Supprimer</button>
+                  </td>
+                </tr>
+              </tbody>
+
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <app-footer></app-footer>
+
+</div>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modifier Livreur</title>
+</head>
+
+<body class="bg-theme bg-theme1">
+  <div class="wrapper">
+
+    <app-menu></app-menu>
+    <app-header></app-header>
+
+    <div class="page-wrapper">
+      <div class="page-content">
+        <div class="form-center-container">
+
+          <h6 class="mb-0 text-uppercase">Modifier un Livreur</h6>
+          <hr/>
+
+          <div class="card">
+            <div class="card-header">
+              <i class='bx bx-edit'></i> Modifier Livreur
+            </div>
+            <div class="card-body">
+
+              <form (ngSubmit)="updateLivreur()" [formGroup]="livreurForm">
+
+                <!-- Ligne 1 : Nom + Prénom -->
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>NOM *</label>
+                    <input formControlName="nom" type="text" class="form-control">
+                    <small class="text-danger"
+                      *ngIf="nom?.invalid && nom?.touched">
+                      {{ getErrorMessage(nom, 'nom') }}
+                    </small>
+                  </div>
+                  <div class="form-group">
+                    <label>PRÉNOM *</label>
+                    <input formControlName="prenom" type="text" class="form-control">
+                    <small class="text-danger"
+                      *ngIf="prenom?.invalid && prenom?.touched">
+                      {{ getErrorMessage(prenom, 'prenom') }}
+                    </small>
+                  </div>
+                </div>
+
+                <!-- Ligne 2 : Téléphone + Adresse -->
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>TÉLÉPHONE *</label>
+                    <input formControlName="telephone" type="text" class="form-control">
+                    <small class="text-danger"
+                      *ngIf="telephone?.invalid && telephone?.touched">
+                      {{ getErrorMessage(telephone, 'telephone') }}
+                    </small>
+                  </div>
+                  <div class="form-group">
+                    <label>ADRESSE *</label>
+                    <input formControlName="adresse" type="text" class="form-control">
+                    <small class="text-danger"
+                      *ngIf="adresse?.invalid && adresse?.touched">
+                      {{ getErrorMessage(adresse, 'adresse') }}
+                    </small>
+                  </div>
+                </div>
+
+                <!-- Ligne 3 : Email + Mot de passe -->
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>EMAIL *</label>
+                    <input formControlName="email" type="email" class="form-control">
+                    <small class="text-danger"
+                      *ngIf="email?.invalid && email?.touched">
+                      {{ getErrorMessage(email, 'email') }}
+                    </small>
+                  </div>
+                  <div class="form-group">
+                    <label>MOT DE PASSE</label>
+                    <input formControlName="password" type="password" class="form-control"
+                      placeholder="Laisser vide pour ne pas changer">
+                    <small class="text-danger"
+                      *ngIf="password?.invalid && password?.touched">
+                      {{ getErrorMessage(password, 'password') }}
+                    </small>
+                  </div>
+                </div>
+
+                <!-- Boutons -->
+                <div class="form-group" style="margin-top: 10px;">
+                  <button type="submit" class="btn btn-primary">Modifier</button>
+                  <button type="button" class="btn btn-secondary ms-2"
+                    (click)="goToList()">Annuler</button>
+                </div>
+
+              </form>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay toggle-icon"></div>
+    <a href="javaScript:;" class="back-to-top"><i class='bx bxs-up-arrow-alt'></i></a>
+
+  </div>
+
+  <app-footer></app-footer>
+
+  <div class="switcher-wrapper">
+    <div class="switcher-btn"><i class='bx bx-cog bx-spin'></i></div>
+    <div class="switcher-body">
+      <div class="d-flex align-items-center">
+        <h5 class="mb-0 text-uppercase">Theme Customizer</h5>
+        <button type="button" class="btn-close ms-auto close-switcher" aria-label="Close"></button>
+      </div>
+      <hr/>
+      <p class="mb-0">Gaussian Texture</p>
+      <hr>
+      <ul class="switcher">
+        <li id="theme1"></li><li id="theme2"></li><li id="theme3"></li>
+        <li id="theme4"></li><li id="theme5"></li><li id="theme6"></li>
+      </ul>
+      <hr>
+      <p class="mb-0">Gradient Background</p>
+      <hr>
+      <ul class="switcher">
+        <li id="theme7"></li><li id="theme8"></li><li id="theme9"></li>
+        <li id="theme10"></li><li id="theme11"></li><li id="theme12"></li>
+        <li id="theme13"></li><li id="theme14"></li><li id="theme15"></li>
+      </ul>
+    </div>
+  </div>
+
+</body>
+</html>

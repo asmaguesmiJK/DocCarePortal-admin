@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liste des Pharmacies</title>
+</head>
+
+<body class="bg-theme bg-theme1">
+  <div class="wrapper">
+
+    <app-menu></app-menu>
+    <app-header></app-header>
+
+    <div class="page-wrapper">
+      <div class="page-content">
+
+        <h6 class="mb-0 text-uppercase">Liste des Pharmacies</h6>
+        <hr/>
+
+        <div class="card">
+          <div class="card-header">
+            <i class='bx bx-capsule'></i> Pharmacies
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-striped table-bordered" style="width:100%">
+                <thead>
+                  <tr>
+                    <th>Id</th>
+                    <th>Nom</th>
+                    <th>Adresse</th>
+                    <th>Téléphone</th>
+                    <th>Email</th>
+                    <th>Action</th>
+                    
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let pharmacie of listePharmacie">
+                    <td>{{pharmacie.id}}</td>
+                    <td>{{pharmacie.nom}}</td>
+                    <td>{{pharmacie.adresse}}</td>
+                    <td>{{pharmacie.telephone}}</td>
+                    <td>{{pharmacie.email}}</td>
+                    <td>
+                      <a [routerLink]="['/modifierresponsablepharmacie', pharmacie.id]" class="btn btn-success">Modifier</a>
+                      <button type="button" class="btn btn-danger" (click)="DeletePharmacie(pharmacie)">Supprimer</button>
+                      <!-- Dans le template admin liste pharmacies -->
+<button *ngIf="pharmacie.etat" 
+        class="btn btn-warning" 
+        (click)="updatePharmacieEtat(pharmacie)"
+        title="Désactiver">
+    <i class="fas fa-lock-open"></i> Désactiver
+</button>
+
+<button *ngIf="!pharmacie.etat" 
+        class="btn btn-info" 
+        (click)="updatePharmacieEtat(pharmacie)"
+        title="Activer">
+    <i class="fas fa-lock"></i> Activer
+</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="overlay toggle-icon"></div>
+    <a href="javaScript:;" class="back-to-top"><i class='bx bxs-up-arrow-alt'></i></a>
+
+  </div>
+
+  <app-footer></app-footer>
+
+  <div class="switcher-wrapper">
+    <div class="switcher-btn"><i class='bx bx-cog bx-spin'></i></div>
+    <div class="switcher-body">
+      <div class="d-flex align-items-center">
+        <h5 class="mb-0 text-uppercase">Theme Customizer</h5>
+        <button type="button" class="btn-close ms-auto close-switcher" aria-label="Close"></button>
+      </div>
+      <hr/>
+      <p class="mb-0">Gaussian Texture</p>
+      <hr>
+      <ul class="switcher">
+        <li id="theme1"></li><li id="theme2"></li><li id="theme3"></li>
+        <li id="theme4"></li><li id="theme5"></li><li id="theme6"></li>
+      </ul>
+      <hr>
+      <p class="mb-0">Gradient Background</p>
+      <hr>
+      <ul class="switcher">
+        <li id="theme7"></li><li id="theme8"></li><li id="theme9"></li>
+        <li id="theme10"></li><li id="theme11"></li><li id="theme12"></li>
+        <li id="theme13"></li><li id="theme14"></li><li id="theme15"></li>
+      </ul>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Dashboard Admin</title>
+</head>
+
+<body class="login-theme login-theme--ocean">
+	
+	<div class="login-wrapper">
+		<div class="login-container">
+			<div class="login-card">
+				<div class="login-card__body">
+					<div class="login-brand">
+						<img src="assets/images/logo3.png" alt="Logo" class="login-brand__logo" />
+					</div>
+					
+					<div class="login-header">
+						<h1 class="login-header__title">Dashboard Admin</h1>
+					</div>
+
+					<form class="login-form" (ngSubmit)="login()" [formGroup]="loginForm">
+						<div class="login-form__group">
+							<label for="userEmail" class="login-form__label">Adresse Email</label>
+							<input type="email" id="userEmail" class="login-form__input" formControlName="email" placeholder="exemple@gmail.com">
+						</div>
+
+						<div class="login-form__group">
+							<label for="userPassword" class="login-form__label">Mot de passe</label>
+							<div class="login-password-field" id="passwordToggle">
+								<input type="password" id="userPassword" class="login-form__input login-form__input--password" formControlName="mdp" placeholder="Entrez votre mot de passe">
+								<button type="button" class="login-password-field__toggle" aria-label="Afficher/masquer le mot de passe">
+									<i class='bx bx-hide'></i>
+								</button>
+							</div>
+						</div>
+
+						<div class="login-form__row login-form__row--split">
+							<div class="login-form__check">
+								<input type="checkbox" id="rememberMe" class="login-form__check-input">
+								<label for="rememberMe" class="login-form__check-label">Se souvenir de moi</label>
+							</div>
+							<a href="auth-basic-forgot-password.html" class="login-link">Mot de passe oublié ?</a>
+						</div>
+
+						<button type="submit" class="login-btn login-btn--primary login-btn--block">Se connecter</button>
+
+						<div class="login-footer">
+							<p>Vous n'avez pas de compte ? <a href="auth-basic-signup.html" class="login-link">Inscrivez-vous ici</a></p>
+						</div>
+					</form>
+
+					<div class="login-social">
+						<div class="login-divider">
+							<span class="login-divider__text">Ou se connecter avec</span>
+						</div>
+						<div class="login-social__buttons">
+							<a href="#" class="login-social-btn login-social-btn--facebook" aria-label="Se connecter avec Facebook">
+								<i class="bx bxl-facebook"></i>
+							</a>
+							<a href="#" class="login-social-btn login-social-btn--twitter" aria-label="Se connecter avec Twitter">
+								<i class="bx bxl-twitter"></i>
+							</a>
+							<a href="#" class="login-social-btn login-social-btn--google" aria-label="Se connecter avec Google">
+								<i class="bx bxl-google"></i>
+							</a>
+							<a href="#" class="login-social-btn login-social-btn--linkedin" aria-label="Se connecter avec LinkedIn">
+								<i class="bx bxl-linkedin"></i>
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Sélecteur de thème -->
+	<div class="login-theme-switcher">
+		<button class="login-theme-switcher__trigger" aria-label="Ouvrir le personnalisateur de thème">
+			<i class='bx bx-cog'></i>
+		</button>
+		<div class="login-theme-switcher__panel">
+			<div class="login-theme-switcher__header">
+				<h3 class="login-theme-switcher__title">Personnaliser le thème</h3>
+				<button class="login-theme-switcher__close" aria-label="Fermer">
+					<i class='bx bx-x'></i>
+				</button>
+			</div>
+			
+			<div class="login-theme-section">
+				<h4 class="login-theme-section__title">Texture Gaussienne</h4>
+				<ul class="login-theme-list">
+					<li><button class="login-theme-option login-theme-option--ocean" data-theme="ocean" aria-label="Thème Océan"></button></li>
+					<li><button class="login-theme-option login-theme-option--sunset" data-theme="sunset" aria-label="Thème Coucher de soleil"></button></li>
+					<li><button class="login-theme-option login-theme-option--forest" data-theme="forest" aria-label="Thème Forêt"></button></li>
+					<li><button class="login-theme-option login-theme-option--berry" data-theme="berry" aria-label="Thème Baie"></button></li>
+					<li><button class="login-theme-option login-theme-option--midnight" data-theme="midnight" aria-label="Thème Minuit"></button></li>
+					<li><button class="login-theme-option login-theme-option--coffee" data-theme="coffee" aria-label="Thème Café"></button></li>
+				</ul>
+			</div>
+
+			<div class="login-theme-section">
+				<h4 class="login-theme-section__title">Fond Dégradé</h4>
+				<ul class="login-theme-list">
+					<li><button class="login-theme-option login-theme-option--aurora" data-theme="aurora" aria-label="Thème Aurore"></button></li>
+					<li><button class="login-theme-option login-theme-option--coral" data-theme="coral" aria-label="Thème Corail"></button></li>
+					<li><button class="login-theme-option login-theme-option--nebula" data-theme="nebula" aria-label="Thème Nébuleuse"></button></li>
+					<li><button class="login-theme-option login-theme-option--mango" data-theme="mango" aria-label="Thème Mangue"></button></li>
+					<li><button class="login-theme-option login-theme-option--lavender" data-theme="lavender" aria-label="Thème Lavande"></button></li>
+					<li><button class="login-theme-option login-theme-option--oceanic" data-theme="oceanic" aria-label="Thème Océanique"></button></li>
+					<li><button class="login-theme-option login-theme-option--cherry" data-theme="cherry" aria-label="Thème Cerise"></button></li>
+					<li><button class="login-theme-option login-theme-option--turquoise" data-theme="turquoise" aria-label="Thème Turquoise"></button></li>
+					<li><button class="login-theme-option login-theme-option--gold" data-theme="gold" aria-label="Thème Or"></button></li>
+				</ul>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		// Afficher/masquer le mot de passe
+		document.getElementById('passwordToggle').querySelector('.login-password-field__toggle').addEventListener('click', function() {
+			const input = document.getElementById('userPassword');
+			const icon = this.querySelector('i');
+			if (input.type === 'password') {
+				input.type = 'text';
+				icon.classList.replace('bx-hide', 'bx-show');
+			} else {
+				input.type = 'password';
+				icon.classList.replace('bx-show', 'bx-hide');
+			}
+		});
+
+		// Ouvrir/fermer le sélecteur de thème
+		document.querySelector('.login-theme-switcher__trigger').addEventListener('click', function() {
+			document.querySelector('.login-theme-switcher').classList.toggle('login-theme-switcher--open');
+		});
+
+		document.querySelector('.login-theme-switcher__close').addEventListener('click', function() {
+			document.querySelector('.login-theme-switcher').classList.remove('login-theme-switcher--open');
+		});
+
+		// Sélection du thème
+		document.querySelectorAll('.login-theme-option').forEach(button => {
+			button.addEventListener('click', function() {
+				const theme = this.dataset.theme;
+				document.body.className = `login-theme login-theme--${theme}`;
+			});
+		});
+	</script>
+</body>
+</html>
